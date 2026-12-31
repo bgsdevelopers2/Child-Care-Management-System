@@ -1,5 +1,6 @@
 Options -Indexes
 DirectoryIndex index.php
+DirectorySlash Off
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -9,6 +10,21 @@ RewriteRule ^(includes|database|build)(/|$) - [F,L]
 
 # Block hidden files (except .well-known)
 RewriteRule ^\.(?!well-known/) - [F,L]
+
+# Proxy-safe trailing-slash redirect for directories (prevents Apache internal :PORT leak on Render)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{HTTP:X-Forwarded-Proto} =https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{HTTPS} =on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ http://%{HTTP_HOST}/$1/ [R=301,L]
 </IfModule>
 
 <FilesMatch "^\.(env|env\..*|htaccess|htpasswd|git|dockerignore)$|^(schema\.sql|Dockerfile|render\.yaml|README\.md)$">

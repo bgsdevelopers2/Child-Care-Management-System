@@ -34,10 +34,10 @@
       <?php if ((int)$_settings->userdata('id') > 0): ?>
         <span class="mx-2"><img src="<?= e(validate_image($_settings->userdata('avatar'))) ?>" alt="User Avatar" id="student-img-avatar"></span>
         <span class="mx-2 text-white">Howdy, <?= e($_settings->userdata('username')) ?></span>
-        <a href="./admin" class="mx-2 text-light"><i class="fa fa-tachometer-alt mr-1"></i>Admin</a>
+        <a href="./admin/" class="mx-2 text-light"><i class="fa fa-tachometer-alt mr-1"></i>Admin</a>
         <span class="mx-1"><a href="<?= e(base_url . 'classes/Login.php?f=logout') ?>" class="text-light" title="Logout"><i class="fa fa-power-off"></i></a></span>
       <?php else: ?>
-        <a href="./admin" class="mx-2 text-light">Admin login</a>
+        <a href="./admin/login.php" class="mx-2 text-light">Admin login</a>
       <?php endif; ?>
     </div>
   </div>
