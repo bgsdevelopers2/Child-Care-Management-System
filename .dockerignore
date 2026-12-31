@@ -1,0 +1,8 @@
+.git
+.gitignore
+.env
+.env.*
+render.yaml
+*.log
+.DS_Store
+Thumbs.db
